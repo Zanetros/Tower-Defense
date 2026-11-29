@@ -26,7 +26,7 @@ namespace TowerDefense.Enemies
 
         // Runtime state
         private float currentHealth;
-        private bool isDead = false;
+        private bool isDead = false, isAnimationDeath = false;
         private IObjectPool<Enemy> parentPool;
 
         // High-performance C# native events (Zero GC allocation compared to UnityEvent)
@@ -41,6 +41,7 @@ namespace TowerDefense.Enemies
         public int RewardCoins => data != null ? data.RewardCoins : 0;
         public EnemyMovement Movement => movement;
         public bool IsDead => isDead;
+        public string enemyType;
 
         private void Awake()
         {
@@ -148,8 +149,21 @@ namespace TowerDefense.Enemies
 
             if (currentHealth <= 0f)
             {
-                Die();
+                animator.Play(enemyType + "_Death");
+                DeathAnim();
             }
+        }
+
+        public void DeathAnim ()
+        {
+            while (isAnimationDeath == false)
+            {
+                if (animator.GetCurrentAnimatorStateInfo(0).IsTag("IsDead"))
+                {
+                    isAnimationDeath = true;
+                }
+            }
+            Die();
         }
 
         /// <summary>

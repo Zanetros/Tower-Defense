@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Pool;
 using TowerDefense.Core;
@@ -17,6 +18,9 @@ namespace TowerDefense.Enemies
     [DisallowMultipleComponent]
     public class Enemy : MonoBehaviour
     {
+        private static readonly List<Enemy> activeEnemies = new List<Enemy>();
+        public static IReadOnlyList<Enemy> ActiveEnemies => activeEnemies;
+
         [Header("Base Data (ScriptableObject)")]
         [SerializeField] private EnemyData data;
 
@@ -66,6 +70,11 @@ namespace TowerDefense.Enemies
 
         private void OnEnable()
         {
+            if (!activeEnemies.Contains(this))
+            {
+                activeEnemies.Add(this);
+            }
+
             if (movement != null)
             {
                 movement.OnReachedDestination += HandleGoalReached;
@@ -74,6 +83,8 @@ namespace TowerDefense.Enemies
 
         private void OnDisable()
         {
+            activeEnemies.Remove(this);
+
             if (movement != null)
             {
                 movement.OnReachedDestination -= HandleGoalReached;

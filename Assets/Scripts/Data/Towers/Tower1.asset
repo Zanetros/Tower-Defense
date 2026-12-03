@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1bc050da60107944a948ea8a33d5edb, type: 3}
+  m_Name: Tower1
+  m_EditorClassIdentifier: Assembly-CSharp::TowerDefense.Data.TowerData
+  towerName: Basic Tower
+  description: Dispara projeteis teleguiados no inimigo mais proximo dentro do alcance.
+  sprite: {fileID: -712631045867808456, guid: b670ab75dde984907b8570040daa08c5, type: 3}
+  icon: {fileID: 0}
+  animatorController: {fileID: 0}
+  damage: 4
+  range: 4.5
+  fireInterval: 0.8
+  projectileSpeed: 14
+  projectileSprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
+  projectileColor: {r: 1, g: 0.85, b: 0.2, a: 1}
+  buildCost: 0
+  towerPrefab: {fileID: 6471228278365950029, guid: 63ff2356c5b28414cac31543a00eb90b, type: 3}
+  projectilePrefab: {fileID: 36848779022136139, guid: b41203ff47cd82945a62816d335d7bbb, type: 3}

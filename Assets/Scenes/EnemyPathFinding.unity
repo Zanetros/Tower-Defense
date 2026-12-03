@@ -1722,6 +1722,7 @@ GameObject:
   - component: {fileID: 825280790}
   - component: {fileID: 825280792}
   - component: {fileID: 825280791}
+  - component: {fileID: 825280793}
   m_Layer: 0
   m_Name: Gamemanager
   m_TagString: Untagged
@@ -1799,6 +1800,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4f1e2744567526428a60aaf750ce4fa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerDefense.ObstacleSystem.ObstacleClearQueueManager
+--- !u!114 &825280793
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 825280787}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b00a01d011fc1884aac553a76a1b7615, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TowerDefense.Towers.TowerBuildManager
+  defaultTowerData: {fileID: 11400000, guid: de88214bf313c0f42b7f35fffbda4a4c, type: 2}
+  defaultTowerPrefab: {fileID: 6471228278365950029, guid: 63ff2356c5b28414cac31543a00eb90b, type: 3}
+  defaultProjectilePrefab: {fileID: 36848779022136139, guid: b41203ff47cd82945a62816d335d7bbb, type: 3}
+  towersContainer: {fileID: 1058626664}
+  enableBuildCost: 0
 --- !u!21 &896331479
 Material:
   serializedVersion: 8
@@ -2091,6 +2109,37 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2007424799}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1058626663
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1058626664}
+  m_Layer: 0
+  m_Name: Towers
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1058626664
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1058626663}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1122921574
 GameObject:
@@ -3065,3 +3114,4 @@ SceneRoots:
   - {fileID: 5365235}
   - {fileID: 1124367949}
   - {fileID: 575812435}
+  - {fileID: 1058626664}

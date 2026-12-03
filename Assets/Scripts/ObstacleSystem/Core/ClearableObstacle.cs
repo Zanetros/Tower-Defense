@@ -41,10 +41,20 @@ namespace TowerDefense.ObstacleSystem
         public UnityEvent onClearingStarted;
         public UnityEvent onClearingCompleted;
 
+        /// <summary>
+        /// Global event fired when the player clicks a cleared obstacle spot that has no tower built yet.
+        /// Consumed by TowerBuildManager so building is only possible on cleared spots.
+        /// </summary>
+        public static event Action<ClearableObstacle> OnClearedSpotClicked;
+
         private ObstacleState _currentState = ObstacleState.Idle;
+        private GameObject _builtTower;
 
         public ObstacleData Data => obstacleData;
         public ObstacleState CurrentState => _currentState;
+        public GameObject BuiltTower => _builtTower;
+        public bool HasBuiltTower => _builtTower != null;
+        public bool CanBuildTower => _currentState == ObstacleState.Cleared && !HasBuiltTower;
 
         private void Awake()
         {
@@ -66,7 +76,17 @@ namespace TowerDefense.ObstacleSystem
         /// </summary>
         public void OnPointerClick(PointerEventData eventData)
         {
-            // Ignore clicks if already cleared, currently clearing, or waiting in queue
+            // Once cleared, clicking an unoccupied spot delegates to tower placement
+            if (_currentState == ObstacleState.Cleared)
+            {
+                if (!HasBuiltTower)
+                {
+                    OnClearedSpotClicked?.Invoke(this);
+                }
+                return;
+            }
+
+            // Ignore clicks while waiting in queue or actively clearing
             if (_currentState != ObstacleState.Idle)
             {
                 return;
@@ -87,6 +107,22 @@ namespace TowerDefense.ObstacleSystem
             {
                 Debug.LogError("[ClearableObstacle] ObstacleConfirmationUI.Instance was not found in the scene!");
             }
+        }
+
+        /// <summary>
+        /// Associates a constructed tower with this cleared spot so it cannot be built on twice.
+        /// </summary>
+        public void AssignBuiltTower(GameObject tower)
+        {
+            _builtTower = tower;
+        }
+
+        /// <summary>
+        /// Frees this cleared spot (e.g. if a tower is sold or removed later).
+        /// </summary>
+        public void ClearBuiltTower()
+        {
+            _builtTower = null;
         }
 
         /// <summary>

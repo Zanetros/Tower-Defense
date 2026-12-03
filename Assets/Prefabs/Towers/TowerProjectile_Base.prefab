@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &7617036034787395361
+--- !u!1 &2662746197448775578
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,39 +8,39 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2110393458889332880}
-  - component: {fileID: 2716510199555117946}
-  - component: {fileID: -7979541054350831652}
+  - component: {fileID: 9205103247761374578}
+  - component: {fileID: 2925300230419090305}
+  - component: {fileID: 36848779022136139}
   m_Layer: 0
-  m_Name: OndaChoque
+  m_Name: TowerProjectile_Base
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2110393458889332880
+--- !u!4 &9205103247761374578
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7617036034787395361}
+  m_GameObject: {fileID: 2662746197448775578}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.61, y: -1.91, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.25, y: 0.25, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &2716510199555117946
+--- !u!212 &2925300230419090305
 SpriteRenderer:
   serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7617036034787395361}
+  m_GameObject: {fileID: 2662746197448775578}
   m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
@@ -80,10 +80,10 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 5
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 0.9245283, g: 0.056692798, b: 0.87655085, a: 1}
+  m_Color: {r: 1, g: 0.85, b: 0.2, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -92,15 +92,18 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &-7979541054350831652
+--- !u!114 &36848779022136139
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7617036034787395361}
+  m_GameObject: {fileID: 2662746197448775578}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c1d1b93aba6c2b3438fe57dd662127b4, type: 3}
+  m_Script: {fileID: 11500000, guid: 21c7caa30e465a5428338f51a69a96ec, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AnelExpansivo
+  m_EditorClassIdentifier: Assembly-CSharp::TowerDefense.Towers.TowerProjectile
+  spriteRenderer: {fileID: 0}
+  hitRadius: 0.2
+  maxLifetime: 4

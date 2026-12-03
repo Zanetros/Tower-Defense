@@ -15,8 +15,7 @@ MonoBehaviour:
   enemyName: Basic Enemy
   sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
   animatorController: {fileID: 0}
-  enemyPrefab: {fileID: 8275455802971736746, guid: 6b8fdb7306b4f1c409f06ebbda934875, type: 3}
   maxHealth: 10
   moveSpeed: 2.5
-  damageToBase: 1
+  damageToBase: 10
   rewardCoins: 5

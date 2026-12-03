@@ -17,5 +17,5 @@ MonoBehaviour:
   animatorController: {fileID: 0}
   maxHealth: 10
   moveSpeed: 2.5
-  damageToBase: 1
+  damageToBase: 10
   rewardCoins: 5

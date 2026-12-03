@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Pool;
 using TowerDefense.Core;
@@ -24,10 +25,17 @@ namespace TowerDefense.Enemies
         [SerializeField] private SpriteRenderer spriteRenderer;
         [SerializeField] private Animator animator;
 
+        [Header("Death Animation")]
+        public string enemyType;
+        [SerializeField] private string deathStateTag = "IsDead";
+        [SerializeField] private float deathFallbackTimeout = 3f;
+
         // Runtime state
         private float currentHealth;
-        private bool isDead = false, isAnimationDeath = false;
+        private bool isDead = false;
         private IObjectPool<Enemy> parentPool;
+        private Collider2D cachedCollider;
+        private Coroutine deathCoroutine;
 
         // High-performance C# native events (Zero GC allocation compared to UnityEvent)
         public event Action<float, float> OnHealthChanged; // (currentHealth, maxHealth)
@@ -41,7 +49,6 @@ namespace TowerDefense.Enemies
         public int RewardCoins => data != null ? data.RewardCoins : 0;
         public EnemyMovement Movement => movement;
         public bool IsDead => isDead;
-        public string enemyType;
 
         private void Awake()
         {
@@ -53,6 +60,8 @@ namespace TowerDefense.Enemies
 
             if (animator == null)
                 animator = GetComponentInChildren<Animator>();
+
+            cachedCollider = GetComponentInChildren<Collider2D>();
         }
 
         private void OnEnable()
@@ -68,6 +77,12 @@ namespace TowerDefense.Enemies
             if (movement != null)
             {
                 movement.OnReachedDestination -= HandleGoalReached;
+            }
+
+            if (deathCoroutine != null)
+            {
+                StopCoroutine(deathCoroutine);
+                deathCoroutine = null;
             }
         }
 
@@ -87,8 +102,19 @@ namespace TowerDefense.Enemies
             data = enemyData;
             if (data == null) return;
 
+            if (deathCoroutine != null)
+            {
+                StopCoroutine(deathCoroutine);
+                deathCoroutine = null;
+            }
+
             currentHealth = data.MaxHealth;
             isDead = false;
+
+            if (cachedCollider != null)
+            {
+                cachedCollider.enabled = true;
+            }
 
             if (movement != null)
             {
@@ -100,9 +126,18 @@ namespace TowerDefense.Enemies
                 spriteRenderer.sprite = data.Sprite;
             }
 
-            if (animator != null && data.AnimatorController != null)
+            if (animator != null)
             {
-                animator.runtimeAnimatorController = data.AnimatorController;
+                if (data.AnimatorController != null)
+                {
+                    animator.runtimeAnimatorController = data.AnimatorController;
+                }
+
+                if (animator.isActiveAndEnabled && animator.runtimeAnimatorController != null)
+                {
+                    animator.Rebind();
+                    animator.Update(0f);
+                }
             }
 
             OnHealthChanged?.Invoke(currentHealth, MaxHealth);
@@ -149,31 +184,71 @@ namespace TowerDefense.Enemies
 
             if (currentHealth <= 0f)
             {
-                animator.Play(enemyType + "_Death");
-                DeathAnim();
+                Die();
             }
-        }
-
-        public void DeathAnim ()
-        {
-            while (isAnimationDeath == false)
-            {
-                if (animator.GetCurrentAnimatorStateInfo(0).IsTag("IsDead"))
-                {
-                    isAnimationDeath = true;
-                }
-            }
-            Die();
         }
 
         /// <summary>
-        /// Called when the enemy is defeated. Releases to pool or destroys.
+        /// Called when the enemy is defeated. Plays death animation if available, then releases to pool or destroys.
         /// </summary>
         protected virtual void Die()
         {
             if (isDead) return;
             isDead = true;
 
+            if (movement != null)
+            {
+                movement.SetMovementActive(false);
+            }
+
+            if (cachedCollider != null)
+            {
+                cachedCollider.enabled = false;
+            }
+
+            string deathStateName = string.IsNullOrEmpty(enemyType) ? string.Empty : enemyType + "_Death";
+            int deathStateHash = string.IsNullOrEmpty(deathStateName) ? 0 : Animator.StringToHash(deathStateName);
+
+            bool canPlayDeathAnim = animator != null
+                && animator.isActiveAndEnabled
+                && animator.runtimeAnimatorController != null
+                && !string.IsNullOrEmpty(deathStateName)
+                && animator.HasState(0, deathStateHash);
+
+            if (canPlayDeathAnim)
+            {
+                animator.Play(deathStateHash, 0, 0f);
+                deathCoroutine = StartCoroutine(WaitForDeathAnimation());
+            }
+            else
+            {
+                CompleteDeath();
+            }
+        }
+
+        private IEnumerator WaitForDeathAnimation()
+        {
+            // Wait one frame so the Animator enters the played death state
+            yield return null;
+
+            float elapsed = 0f;
+            while (animator != null && !animator.GetCurrentAnimatorStateInfo(0).IsTag(deathStateTag))
+            {
+                elapsed += Time.deltaTime;
+                if (elapsed >= deathFallbackTimeout)
+                {
+                    Debug.LogWarning($"[Enemy] Death animation on '{gameObject.name}' did not reach tag '{deathStateTag}' within {deathFallbackTimeout}s. Releasing enemy.");
+                    break;
+                }
+                yield return null;
+            }
+
+            deathCoroutine = null;
+            CompleteDeath();
+        }
+
+        private void CompleteDeath()
+        {
             OnEnemyDeath?.Invoke(this);
             ReleaseOrDestroy();
         }

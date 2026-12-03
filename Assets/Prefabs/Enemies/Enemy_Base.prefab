@@ -126,6 +126,9 @@ MonoBehaviour:
   movement: {fileID: 0}
   spriteRenderer: {fileID: 0}
   animator: {fileID: 0}
+  enemyType: GhostSmall
+  deathStateTag: IsDead
+  deathFallbackTimeout: 3
 --- !u!95 &1315903098916753301
 Animator:
   serializedVersion: 7
